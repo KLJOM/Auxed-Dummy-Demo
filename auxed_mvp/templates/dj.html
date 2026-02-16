@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Auxed · DJ View{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>DJ Queue View</h2>
+  <p>This endpoint is open in MVP (would be protected in production).</p>
+
+  {% if queue_items %}
+  <table>
+    <thead>
+      <tr>
+        <th>Song</th>
+        <th>Requester</th>
+        <th>Tokens</th>
+        <th>Upvoters</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in queue_items %}
+      <tr>
+        <td>{{ item.song_title }}</td>
+        <td>{{ item.requester }}</td>
+        <td>{{ item.tokens_spent }}</td>
+        <td>{{ item.upvoters | join(', ') if item.upvoters else '—' }}</td>
+        <td>
+          <form method="post" action="{{ url_for('mark_played', request_id=item.id) }}">
+            <button type="submit" class="btn danger">Mark Played</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No pending requests.</p>
+  {% endif %}
+</section>
+{% endblock %}

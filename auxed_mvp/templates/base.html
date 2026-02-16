@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Auxed MVP{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <h1 class="brand"><a href="{{ url_for('index') }}">Auxed</a></h1>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="{{ url_for('songs') }}">Songs</a></li>
+          <li><a href="{{ url_for('queue') }}">Queue</a></li>
+          <li>
+            {% if current_username %}
+            <form action="{{ url_for('buy_tokens') }}" method="post" class="inline-form">
+              <button type="submit" class="link-button">Buy Tokens (+10)</button>
+            </form>
+            {% else %}
+            <a href="{{ url_for('login') }}">Buy Tokens</a>
+            {% endif %}
+          </li>
+          <li><a href="{{ url_for('dj_view') }}">DJ View</a></li>
+          <li><a href="{{ url_for('admin') }}">Admin</a></li>
+          {% if current_username %}
+          <li><a href="{{ url_for('logout') }}">Logout</a></li>
+          {% else %}
+          <li><a href="{{ url_for('login') }}">Login</a></li>
+          {% endif %}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% if current_username %}
+      <p class="token-badge">Logged in as <strong>{{ current_username }}</strong> · Tokens: <strong>{{ current_user_tokens }}</strong></p>
+    {% endif %}
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-stack">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

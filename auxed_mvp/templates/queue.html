@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Auxed · Queue{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>Request Queue</h2>
+  <p>Queue is sorted by total tokens spent (highest first).</p>
+
+  {% if queue_items %}
+  <table>
+    <thead>
+      <tr>
+        <th>Song</th>
+        <th>Requester</th>
+        <th>Tokens</th>
+        <th>Upvoters</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in queue_items %}
+      <tr>
+        <td>{{ item.song_title }}</td>
+        <td>{{ item.requester }}</td>
+        <td>{{ item.tokens_spent }}</td>
+        <td>
+          {% if item.upvoters %}
+            {{ item.upvoters | join(', ') }}
+          {% else %}
+            —
+          {% endif %}
+        </td>
+        <td>
+          {% if item.requester != username %}
+          <form method="post" action="{{ url_for('upvote', request_id=item.id) }}">
+            <button type="submit" class="btn">Upvote (1 token)</button>
+          </form>
+          {% else %}
+            <span class="muted">Can't upvote own request</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No requests yet. Go to <a href="{{ url_for('songs') }}">Songs</a> to add one.</p>
+  {% endif %}
+</section>
+{% endblock %}
