@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Auxed · Admin{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>Admin Dashboard</h2>
+  <div class="stats-grid">
+    <div class="stat"><span>Total Tokens Purchased</span><strong>{{ total_tokens_purchased }}</strong></div>
+    <div class="stat"><span>Total Tokens Spent</span><strong>{{ total_tokens_spent }}</strong></div>
+    <div class="stat"><span>Unique Users</span><strong>{{ unique_users }}</strong></div>
+    <div class="stat"><span>Pending Requests</span><strong>{{ pending_requests }}</strong></div>
+  </div>
+
+  <h3>User Balances</h3>
+  {% if users %}
+  <table>
+    <thead>
+      <tr>
+        <th>Username</th>
+        <th>Current Tokens</th>
+        <th>Total Tokens Spent</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for username, data in users.items() %}
+      <tr>
+        <td>{{ username }}</td>
+        <td>{{ data.tokens }}</td>
+        <td>{{ data.tokens_spent }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No users yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

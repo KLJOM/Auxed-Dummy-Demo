@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Auxed · Login{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h2>Login</h2>
+  <p>Enter a username to start requesting songs. New users receive 10 tokens.</p>
+  <form method="post" action="{{ url_for('login') }}" class="stack-form">
+    <label for="username">Username</label>
+    <input id="username" name="username" type="text" required placeholder="e.g. dj_lover99">
+    <button type="submit" class="btn">Continue</button>
+  </form>
+</section>
+{% endblock %}
